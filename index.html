@@ -29,6 +29,7 @@
   <p><b>2.</b> ये app आपकी chat history save नहीं करता।</p>
   <p><b>3.</b> आपका सवाल जवाब बनाने के लिए दूसरी company की AI service को भेजा जाता है। वो अपने नियमों के अनुसार उसे रख सकती है, पढ़ सकती है और अपनी service सुधारने में use कर सकती है।</p>
   <p><b>4.</b> App जिस hosting company पर चलता है, वो technical जानकारी (जैसे IP address) रख सकती है।</p>
+  <p><b>Login:</b> Google login se आपका नाम और email वाला token जाँच के लिए server पर आता है। App उसे save नहीं करता।</p>
   <p><b>5.</b> Password, OTP, bank details, phone number, पता या कोई निजी बात न लिखें।</p>
   <p><b>6.</b> AI से गलती हो सकती है। ज़रूरी बात check करें।</p>
   <p><b>7.</b> App का गलत या नुकसान पहुँचाने वाला use न करें।</p>
@@ -55,8 +56,9 @@ async function send() {
   q.value = "";
   const reply = add("", "dots");
   try {
-    const r = await fetch("/ask", { method: "POST", body: JSON.stringify({ question: text }) });
+    const r = await fetch("/ask", { method: "POST", headers: { Authorization: "Bearer " + token }, body: JSON.stringify({ question: text }) });
     reply.textContent = (await r.text()).replaceAll("**", "");
+    if (r.status === 401) showLogin();
   } catch (e) {
     reply.textContent = "Server is off.";
   }
@@ -65,10 +67,10 @@ async function send() {
 }
 </script>
 <div id="splash">
-  <em style="left:43%;animation-delay:-2.84s;animation-duration:2.79s"></em><em style="left:8%;animation-delay:-0.22s;animation-duration:3.07s"></em><em style="left:48%;animation-delay:-1.75s;animation-duration:3.82s"></em><em style="left:29%;animation-delay:-0.11s;animation-duration:2.87s"></em><em style="left:10%;animation-delay:-0.72s;animation-duration:3.10s"></em><em style="left:9%;animation-delay:-2.48s;animation-duration:2.25s"></em><em style="left:30%;animation-delay:-1.89s;animation-duration:3.17s"></em><em style="left:9%;animation-delay:-1.73s;animation-duration:2.79s"></em><em style="left:30%;animation-delay:-0.14s;animation-duration:3.72s"></em><em style="left:39%;animation-delay:-1.26s;animation-duration:3.08s"></em><em style="left:75%;animation-delay:-0.93s;animation-duration:3.63s"></em><em style="left:25%;animation-delay:-0.31s;animation-duration:3.14s"></em><em style="left:26%;animation-delay:-1.12s;animation-duration:3.10s"></em><em style="left:10%;animation-delay:-1.69s;animation-duration:3.24s"></em><em style="left:65%;animation-delay:-2.04s;animation-duration:2.86s"></em><em style="left:42%;animation-delay:-1.40s;animation-duration:3.85s"></em><em style="left:48%;animation-delay:-0.90s;animation-duration:3.59s"></em><em style="left:91%;animation-delay:-2.34s;animation-duration:2.16s"></em><em style="left:40%;animation-delay:-1.58s;animation-duration:3.75s"></em><em style="left:95%;animation-delay:-1.35s;animation-duration:3.22s"></em><em style="left:11%;animation-delay:-0.35s;animation-duration:2.84s"></em><em style="left:98%;animation-delay:-1.03s;animation-duration:3.87s"></em><em style="left:55%;animation-delay:-0.12s;animation-duration:3.34s"></em><em style="left:73%;animation-delay:-1.72s;animation-duration:3.75s"></em><em style="left:42%;animation-delay:-1.02s;animation-duration:2.70s"></em><em style="left:65%;animation-delay:-1.74s;animation-duration:2.91s"></em><em style="left:13%;animation-delay:-2.83s;animation-duration:2.95s"></em><em style="left:87%;animation-delay:-0.19s;animation-duration:3.46s"></em><em style="left:41%;animation-delay:-1.94s;animation-duration:3.99s"></em><em style="left:59%;animation-delay:-0.85s;animation-duration:2.77s"></em><em style="left:87%;animation-delay:-1.04s;animation-duration:3.88s"></em><em style="left:47%;animation-delay:-0.50s;animation-duration:2.23s"></em><em style="left:9%;animation-delay:-0.65s;animation-duration:2.57s"></em><em style="left:96%;animation-delay:-0.74s;animation-duration:2.78s"></em><em style="left:65%;animation-delay:-0.24s;animation-duration:2.90s"></em><em style="left:72%;animation-delay:-0.83s;animation-duration:2.27s"></em>
+  <em style="left:43%;animation-delay:-2.84s;animation-duration:2.79s"></em><em style="left:8%;animation-delay:-0.22s;animation-duration:3.07s"></em><em style="left:48%;animation-delay:-1.75s;animation-duration:3.82s"></em><em style="left:29%;animation-delay:-0.11s;animation-duration:2.87s"></em><em style="left:10%;animation-delay:-0.72s;animation-duration:3.10s"></em><em style="left:9%;animation-delay:-2.48s;animation-duration:2.25s"></em><em style="left:30%;animation-delay:-1.89s;animation-duration:3.17s"></em><em style="left:9%;animation-delay:-1.73s;animation-duration:2.79s"></em><em style="left:30%;animation-delay:-0.14s;animation-duration:3.72s"></em><em style="left:39%;animation-delay:-1.26s;animation-duration:3.08s"></em>
   <div class="stage">
     <span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span>
-    <span class="halo"></span><span class="orbit"></span><span class="orbit o2"></span>
+    <span class="orbit"></span>
     <svg viewBox="0 0 100 100" aria-label="ZENVIA AI logo"><path pathLength="1" d="M28 30H72L28 70H72"/></svg>
   </div>
   <div class="word"><i style="animation-delay:1.30s">Z</i><i style="animation-delay:1.39s">E</i><i style="animation-delay:1.48s">N</i><i style="animation-delay:1.57s">V</i><i style="animation-delay:1.66s">I</i><i style="animation-delay:1.75s">A</i><i style="animation-delay:1.84s">&nbsp;</i><i style="animation-delay:1.93s">A</i><i style="animation-delay:2.02s">I</i></div>
@@ -127,3 +129,34 @@ async function send() {
   .tag { color: #bfdbfe; font: 15px system-ui, sans-serif; letter-spacing: 3px; animation: letter .8s ease 2.3s both; }
   @keyframes rise { to { transform: translateY(-105vh); opacity: 0; } }
 </style>
+<style>
+  body { animation: none; }
+  #splash em { box-shadow: none; }
+  .stage svg { animation: pop .8s cubic-bezier(.2,1.6,.4,1) both; }
+  .r2, .r3 { display: none; }
+  #splash { animation-delay: 2.6s; }
+</style>
+<div id="login">
+  <h2>ZENVIA AI</h2>
+  <p>App use karne ke liye login karein (18+)</p>
+  <div id="gbtn"></div>
+  <small>Login karne par app aapka Google token jaanch ke liye use karta hai. Ise save nahi karta.</small>
+</div>
+<style>
+  #login { position: fixed; inset: 0; z-index: 8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: linear-gradient(160deg, #000, #0b2a6f); }
+  #login small { max-width: 320px; color: #bfdbfe; }
+</style>
+<script>
+var token = sessionStorage.getItem("t") || "";
+function showLogin() { token = ""; sessionStorage.removeItem("t"); login.style.display = "flex"; }
+if (token) login.style.display = "none";
+function startGoogle() {
+  google.accounts.id.initialize({ client_id: "569174405702-7q13vd99u6vthnch8o7c7l0khrrs56fl.apps.googleusercontent.com", callback: r => {
+    token = r.credential;
+    sessionStorage.setItem("t", token);
+    login.style.display = "none";
+  } });
+  google.accounts.id.renderButton(gbtn, { theme: "filled_blue", size: "large", shape: "pill", text: "signin_with" });
+}
+</script>
+<script src="https://accounts.google.com/gsi/client" async onload="startGoogle()"></script>

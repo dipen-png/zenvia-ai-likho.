@@ -7,12 +7,26 @@ const files = {
   "/icon-192.png": ["icon-192.png", "image/png"],
   "/icon-512.png": ["icon-512.png", "image/png"]
 };
+const CLIENT_ID = "569174405702-7q13vd99u6vthnch8o7c7l0khrrs56fl.apps.googleusercontent.com";
+async function valid(token) {
+  if (!token) return false;
+  try {
+    const r = await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(token));
+    return r.ok && (await r.json()).aud === CLIENT_ID;
+  } catch (e) {
+    return false;
+  }
+}
 let count = 0;
 setInterval(() => (count = 0), 60000);
 
 http.createServer(async (req, res) => {
   if (req.method === "POST" && req.url === "/ask") {
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    if (!(await valid((req.headers.authorization || "").slice(7)))) {
+      res.statusCode = 401;
+      return res.end("Pehle Google se login karein.");
+    }
     if (++count > 10) return res.end("अभी बहुत सवाल आ रहे हैं। 1 minute बाद पूछें।");
     try {
       let body = "";
