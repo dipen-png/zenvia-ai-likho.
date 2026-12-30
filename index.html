@@ -160,3 +160,30 @@ function startGoogle() {
 }
 </script>
 <script src="https://accounts.google.com/gsi/client" async onload="startGoogle()"></script>
+<div id="inst">
+  <img src="/icon-192.png" alt="ZENVIA AI logo">
+  <h2>ZENVIA AI</h2>
+  <p>Pehle app install karein, phir kholkar Google se login karein.</p>
+  <button id="ib">⬇ App Install karo</button>
+  <p id="help"></p>
+  <a href="#" id="skip">Install kiye bina browser mein chalayein</a>
+</div>
+<style>
+  #inst { position: fixed; inset: 0; z-index: 8; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; background: linear-gradient(160deg, #000, #0b2a6f); }
+  #inst img { width: 110px; border-radius: 26px; }
+  #inst button { padding: 16px 30px; font-size: 19px; }
+  #inst a { color: #bfdbfe; font-size: 13px; margin-top: 16px; }
+</style>
+<script>
+var ev = null;
+if (!matchMedia("(display-mode: standalone)").matches) inst.style.display = "flex";
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; });
+ib.onclick = async () => {
+  if (!ev) { help.textContent = "Chrome ka ⋮ menu dabayein, phir Add to Home screen ya Install. Pehle se install hai to phone par ZENVIA AI icon kholein."; return; }
+  ev.prompt();
+  await ev.userChoice;
+  ev = null;
+};
+addEventListener("appinstalled", () => { ib.style.display = "none"; help.textContent = "Install ho gaya ✅ Ab home screen se ZENVIA AI kholein."; });
+skip.onclick = e => { e.preventDefault(); inst.style.display = "none"; };
+</script>
